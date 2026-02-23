@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "INNOVX JSON Schema",
+  "description": "Innovation and emerging technology trends for companies",
+  "type": "object",
+  "properties": {
+    "innovx_master": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "Industry classification"
+        },
+        "core_business_model": {
+          "type": "string",
+          "description": "Description of core business model"
+        },
+        "target_market": {
+          "type": "string",
+          "description": "Target market segment"
+        }
+      },
+      "required": ["industry", "core_business_model", "target_market"]
+    },
+    "industry_trends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trend_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "impact_score": {
+            "type": "string"
+          }
+        },
+        "required": ["trend_name"]
+      }
+    },
+    "emerging_technologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "technology_name": {
+            "type": "string"
+          },
+          "maturity_level": {
+            "type": "string"
+          },
+          "adoption_timeline": {
+            "type": "string"
+          }
+        },
+        "required": ["technology_name"]
+      }
+    },
+    "innovation_tiers": {
+      "type": "object",
+      "properties": {
+        "tier_1": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "tier_2": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "tier_3": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "required": ["innovx_master"],
+  "additionalProperties": true
+}

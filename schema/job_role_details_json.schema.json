@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Job Role Details JSON Schema",
+  "description": "Detailed hiring process and job role information",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "description": "Name of the company"
+    },
+    "job_role_details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "opportunity_type": {
+            "type": "string",
+            "description": "Type of opportunity (e.g., Employment, Internship)"
+          },
+          "role_title": {
+            "type": "string",
+            "description": "Job role title"
+          },
+          "role_category": {
+            "type": "string",
+            "description": "Category of role (e.g., SDE, PM, DS)"
+          },
+          "job_description": {
+            "type": "string",
+            "description": "Full job description"
+          },
+          "compensation": {
+            "type": "string",
+            "description": "Compensation type"
+          },
+          "ctc_or_stipend": {
+            "type": "number",
+            "description": "CTC or stipend amount"
+          },
+          "bonus": {
+            "type": "string",
+            "description": "Bonus details"
+          },
+          "benefits_summary": {
+            "type": "string",
+            "description": "Summary of benefits"
+          },
+          "hiring_rounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "round_number": {
+                  "type": "number"
+                },
+                "round_name": {
+                  "type": "string"
+                },
+                "round_category": {
+                  "type": "string"
+                },
+                "evaluation_type": {
+                  "type": "string"
+                },
+                "assessment_mode": {
+                  "type": "string"
+                },
+                "skill_sets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "skill_set_code": {
+                        "type": "string"
+                      },
+                      "typical_questions": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["skill_set_code"]
+                  }
+                }
+              },
+              "required": ["round_number", "round_name"]
+            }
+          }
+        },
+        "required": ["opportunity_type", "role_title"]
+      }
+    }
+  },
+  "required": ["company_name", "job_role_details"],
+  "additionalProperties": false
+}

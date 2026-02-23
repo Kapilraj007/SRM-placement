@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Company Short Schema",
+  "description": "Short form company data for list/card views",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "type": "number",
+      "description": "Unique company identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Full company name"
+    },
+    "short_name": {
+      "type": "string",
+      "description": "Short form of company name"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL to company logo"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Marquee", "SuperDream", "Dream", "Regular"],
+      "description": "Company hiring tier category"
+    },
+    "nature_of_company": {
+      "type": "string",
+      "description": "Business nature (e.g., Consulting, IT Services, Product-Based)"
+    },
+    "headquarters_address": {
+      "type": "string",
+      "description": "Primary headquarters location"
+    },
+    "employee_size": {
+      "type": "string",
+      "description": "Total employee count range"
+    },
+    "incorporation_year": {
+      "type": "number",
+      "description": "Year company was founded"
+    },
+    "yoy_growth_rate": {
+      "type": "string",
+      "description": "Year-over-year growth percentage"
+    }
+  },
+  "required": [
+    "company_id",
+    "name",
+    "short_name",
+    "logo_url",
+    "category"
+  ],
+  "additionalProperties": false
+}

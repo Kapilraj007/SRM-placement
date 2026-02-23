@@ -1,0 +1,315 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Company Full Schema",
+  "description": "Complete company profile data for detail views",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "type": "number"
+    },
+    "name": {
+      "type": "string"
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "incorporation_year": {
+      "type": "number"
+    },
+    "overview_text": {
+      "type": "string",
+      "description": "Executive summary of company"
+    },
+    "nature_of_company": {
+      "type": "string"
+    },
+    "headquarters_address": {
+      "type": "string"
+    },
+    "operating_countries": {
+      "type": "string"
+    },
+    "office_count": {
+      "type": "string"
+    },
+    "office_locations": {
+      "type": "string"
+    },
+    "employee_size": {
+      "type": "string"
+    },
+    "hiring_velocity": {
+      "type": "string",
+      "description": "Number and types of open positions"
+    },
+    "employee_turnover": {
+      "type": "string"
+    },
+    "avg_retention_tenure": {
+      "type": "string"
+    },
+    "pain_points_addressed": {
+      "type": "string"
+    },
+    "focus_sectors": {
+      "type": "string"
+    },
+    "offerings_description": {
+      "type": "string"
+    },
+    "top_customers": {
+      "type": "string"
+    },
+    "core_value_proposition": {
+      "type": "string"
+    },
+    "vision_statement": {
+      "type": "string"
+    },
+    "mission_statement": {
+      "type": "string"
+    },
+    "core_values": {
+      "type": "string"
+    },
+    "unique_differentiators": {
+      "type": "string"
+    },
+    "competitive_advantages": {
+      "type": "string"
+    },
+    "weaknesses_gaps": {
+      "type": "string"
+    },
+    "key_challenges_needs": {
+      "type": "string"
+    },
+    "key_competitors": {
+      "type": "string"
+    },
+    "technology_partners": {
+      "type": "string"
+    },
+    "history_timeline": {
+      "type": "string"
+    },
+    "recent_news": {
+      "type": "string"
+    },
+    "website_url": {
+      "type": "string"
+    },
+    "website_quality": {
+      "type": "string"
+    },
+    "website_rating": {
+      "type": ["string", "null"]
+    },
+    "website_traffic_rank": {
+      "type": "string"
+    },
+    "social_media_followers": {
+      "type": "number"
+    },
+    "glassdoor_rating": {
+      "type": "number"
+    },
+    "indeed_rating": {
+      "type": "number"
+    },
+    "google_rating": {
+      "type": "number"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "twitter_handle": {
+      "type": "string"
+    },
+    "facebook_url": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "ceo_name": {
+      "type": "string"
+    },
+    "ceo_linkedin_url": {
+      "type": "string"
+    },
+    "key_leaders": {
+      "type": "string"
+    },
+    "warm_intro_pathways": {
+      "type": "string"
+    },
+    "decision_maker_access": {
+      "type": "string"
+    },
+    "primary_contact_email": {
+      "type": "string"
+    },
+    "primary_phone_number": {
+      "type": "string"
+    },
+    "contact_person_name": {
+      "type": "string"
+    },
+    "contact_person_title": {
+      "type": "string"
+    },
+    "contact_person_email": {
+      "type": "string"
+    },
+    "contact_person_phone": {
+      "type": "string"
+    },
+    "awards_recognitions": {
+      "type": "string"
+    },
+    "brand_sentiment_score": {
+      "type": "string"
+    },
+    "event_participation": {
+      "type": "string"
+    },
+    "regulatory_status": {
+      "type": "string"
+    },
+    "legal_issues": {
+      "type": "string"
+    },
+    "annual_revenue": {
+      "type": "string"
+    },
+    "annual_profit": {
+      "type": "string"
+    },
+    "revenue_mix": {
+      "type": "string"
+    },
+    "valuation": {
+      "type": "string"
+    },
+    "yoy_growth_rate": {
+      "type": ["number", "string"]
+    },
+    "profitability_status": {
+      "type": "string"
+    },
+    "market_share_percentage": {
+      "type": "string"
+    },
+    "key_investors": {
+      "type": "string"
+    },
+    "recent_funding_rounds": {
+      "type": "string"
+    },
+    "total_capital_raised": {
+      "type": "string"
+    },
+    "esg_ratings": {
+      "type": "string"
+    },
+    "sales_motion": {
+      "type": "string"
+    },
+    "customer_acquisition_cost": {
+      "type": "string"
+    },
+    "customer_lifetime_value": {
+      "type": "string"
+    },
+    "cac_ltv_ratio": {
+      "type": "string"
+    },
+    "churn_rate": {
+      "type": "string"
+    },
+    "net_promoter_score": {
+      "type": "number"
+    },
+    "customer_concentration_risk": {
+      "type": "string"
+    },
+    "burn_rate": {
+      "type": "string"
+    },
+    "runway_months": {
+      "type": "string"
+    },
+    "burn_multiplier": {
+      "type": "string"
+    },
+    "intellectual_property": {
+      "type": "string"
+    },
+    "r_and_d_investment": {
+      "type": "string"
+    },
+    "ai_ml_adoption_level": {
+      "type": "string"
+    },
+    "tech_stack": {
+      "type": "string"
+    },
+    "cybersecurity_posture": {
+      "type": "string"
+    },
+    "supply_chain_dependencies": {
+      "type": "string"
+    },
+    "geopolitical_risks": {
+      "type": "string"
+    },
+    "macro_risks": {
+      "type": "string"
+    },
+    "diversity_metrics": {
+      "type": "string"
+    },
+    "remote_policy_details": {
+      "type": "string"
+    },
+    "training_spend": {
+      "type": "string"
+    },
+    "partnership_ecosystem": {
+      "type": "string"
+    },
+    "exit_strategy_history": {
+      "type": "string"
+    },
+    "carbon_footprint": {
+      "type": "string"
+    },
+    "ethical_sourcing": {
+      "type": "string"
+    },
+    "benchmark_vs_peers": {
+      "type": "string"
+    },
+    "future_projections": {
+      "type": "string"
+    },
+    "strategic_priorities": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_id",
+    "name",
+    "short_name",
+    "logo_url",
+    "category"
+  ],
+  "additionalProperties": false
+}
