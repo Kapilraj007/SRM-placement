@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Search } from "lucide-react";
-import { companies, CompanyShort } from "@/data/companies";
 import { useNavigate } from "react-router-dom";
 import { CategoryBadge } from "./CategoryBadge";
+import { useCompanies } from "@/hooks/useCompanies";
+import type { CompanyShort } from "@/services/companiesService";
 
 interface CompanySearchProps {
   onSelect?: (company: CompanyShort) => void;
@@ -15,6 +16,7 @@ export function CompanySearch({ onSelect, placeholder = "Search by company name 
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { data: companies = [], isLoading } = useCompanies();
 
   const filtered = companies.filter(c => {
     const matchesSearch = c.name.toLowerCase().includes(query.toLowerCase()) ||
@@ -56,7 +58,11 @@ export function CompanySearch({ onSelect, placeholder = "Search by company name 
       </div>
       {open && query.length > 0 && (
         <div className="absolute top-full mt-2 w-full bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden">
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <div className="p-4 text-sm text-muted-foreground text-center">
+              Loading companies...
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="p-4 text-sm text-muted-foreground text-center">
               No companies found matching your search.
             </div>

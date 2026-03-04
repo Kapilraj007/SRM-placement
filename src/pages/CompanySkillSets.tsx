@@ -170,15 +170,19 @@ export default function CompanySkillSets() {
             {filteredSkillSets.length > 0 ? (
               <>
                 {/* Skills Table */}
-                <div className="overflow-x-auto rounded-xl border border-border mb-6">
-                  <table className="w-full min-w-[1200px]">
+                <div className="rounded-xl border border-border bg-card mb-6">
+                  <div className="max-w-full overflow-x-auto overscroll-x-contain">
+                  <table className="w-max min-w-[1200px] border-separate border-spacing-0">
                     <thead>
                       <tr className="bg-muted/50">
-                        <th className="sticky left-0 bg-muted/50 z-10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground min-w-[200px]">
+                        <th className="sticky left-0 z-40 bg-muted px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground w-[220px] min-w-[220px] border-r-2 border-border">
                           Skill Set
                         </th>
                         {Array.from({ length: 10 }, (_, i) => (
-                          <th key={i} className="px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground min-w-[120px]">
+                          <th
+                            key={i}
+                            className="px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground min-w-[120px] border-l border-border bg-muted/50"
+                          >
                             <span
                               className="inline-block px-2 py-1 rounded-md"
                               style={{ backgroundColor: `hsl(175, ${40 + i * 5}%, ${92 - i * 3}%)` }}
@@ -190,27 +194,38 @@ export default function CompanySkillSets() {
                       </tr>
                     </thead>
                     <tbody>
-                      {paginatedSkillSets.map((skillCode, si) => (
-                        <tr key={skillCode} className={si % 2 === 0 ? "bg-card" : "bg-muted/20"}>
-                          <td className="sticky left-0 z-10 px-4 py-3 font-medium text-sm text-foreground bg-inherit border-r border-border">
-                            <div>
-                              <div className="font-semibold">{SKILL_SET_LABELS[skillCode]}</div>
-                              <div className="text-xs text-muted-foreground">{skillCode}</div>
-                            </div>
-                          </td>
-                          {(levelTopics[skillCode] || Array(10).fill(["—"])).map((topics, li) => (
-                            <td key={li} className="px-3 py-3 text-center">
-                              <div className="flex flex-wrap gap-1 justify-center">
-                                {(topics || ["—"]).map((t, ti) => (
-                                  <span key={ti} className="px-2 py-0.5 bg-muted rounded text-xs text-foreground">{t}</span>
-                                ))}
+                      {paginatedSkillSets.map((skillCode, si) => {
+                        const rowBgClass = si % 2 === 0 ? "bg-card" : "bg-muted/20";
+                        const stickySkillBgClass = si % 2 === 0 ? "bg-card" : "bg-muted";
+
+                        return (
+                          <tr key={skillCode} className={rowBgClass}>
+                            <td
+                              className={cn(
+                                "sticky left-0 z-30 px-4 py-3 font-medium text-sm text-foreground w-[220px] min-w-[220px] border-r-2 border-border shadow-[4px_0_8px_-6px_hsl(var(--border))]",
+                                stickySkillBgClass,
+                              )}
+                            >
+                              <div>
+                                <div className="font-semibold">{SKILL_SET_LABELS[skillCode]}</div>
+                                <div className="text-xs text-muted-foreground">{skillCode}</div>
                               </div>
                             </td>
-                          ))}
-                        </tr>
-                      ))}
+                            {(levelTopics[skillCode] || Array(10).fill(["—"])).map((topics, li) => (
+                              <td key={li} className="px-3 py-3 text-center min-w-[120px] border-l border-border">
+                                <div className="flex flex-wrap gap-1 justify-center">
+                                  {(topics || ["—"]).map((t, ti) => (
+                                    <span key={ti} className="px-2 py-0.5 bg-muted rounded text-xs text-foreground">{t}</span>
+                                  ))}
+                                </div>
+                              </td>
+                            ))}
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
+                  </div>
                 </div>
 
                 {/* Pagination Controls */}

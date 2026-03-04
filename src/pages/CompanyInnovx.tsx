@@ -79,7 +79,7 @@ export default function CompanyInnovx() {
               </div>
               {innovxData.innovx_master.core_business_model && (
                 <div className="border-t border-border pt-4">
-                  <p className="text-xs text-muted-foreground font-semibold">Core Business Model</p>
+                  <p className="text-sm text-muted-foreground font-semibold">Core Business Model</p>
                   <p className="text-sm text-foreground mt-2 leading-relaxed">{innovxData.innovx_master.core_business_model}</p>
                 </div>
               )}
@@ -92,7 +92,7 @@ export default function CompanyInnovx() {
                   {innovxData.industry_trends.map((trend, i) => (
                     <div key={i} className="rounded-xl border border-border bg-card p-5 space-y-3 card-elevated hover:shadow-md transition-shadow">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-foreground text-sm leading-tight flex-1">{trend.trend_name}</h4>
+                        <h4 className="font-semibold text-foreground text-base leading-tight flex-1">{trend.trend_name}</h4>
                         {trend.strategic_importance && (
                           <span className={cn("px-2 py-1 rounded-full text-xs font-semibold whitespace-nowrap", importanceColors[trend.strategic_importance])}>
                             {trend.strategic_importance}
@@ -101,18 +101,18 @@ export default function CompanyInnovx() {
                       </div>
                       
                       {trend.trend_description && (
-                        <p className="text-xs text-muted-foreground leading-relaxed">{trend.trend_description}</p>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{trend.trend_description}</p>
                       )}
                       
                       {trend.time_horizon_years && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           <strong>Timeline:</strong> {trend.time_horizon_years} years
                         </p>
                       )}
                       
                       {trend.trend_drivers && trend.trend_drivers.length > 0 && (
                         <div>
-                          <p className="text-xs font-semibold text-foreground mb-2">Drivers:</p>
+                          <p className="text-sm font-semibold text-foreground mb-2">Drivers:</p>
                           <div className="flex flex-wrap gap-1">
                             {trend.trend_drivers.map((driver, j) => (
                               <span key={j} className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">{driver}</span>
@@ -123,7 +123,7 @@ export default function CompanyInnovx() {
                       
                       {trend.impact_areas && trend.impact_areas.length > 0 && (
                         <div>
-                          <p className="text-xs font-semibold text-foreground mb-2">Impact Areas:</p>
+                          <p className="text-sm font-semibold text-foreground mb-2">Impact Areas:</p>
                           <div className="flex flex-wrap gap-1">
                             {trend.impact_areas.map((area, j) => (
                               <span key={j} className="px-2 py-1 bg-muted rounded text-xs text-muted-foreground">{area}</span>
@@ -169,7 +169,7 @@ export default function CompanyInnovx() {
                                       <Code2 className="h-4 w-4 text-primary shrink-0" />
                                       {project.project_name}
                                     </h4>
-                                    <p className="text-xs text-muted-foreground">{project.problem_statement}</p>
+                                    <p className="text-sm text-muted-foreground">{project.problem_statement}</p>
                                   </div>
                                   <ChevronDown className={cn("h-5 w-5 text-muted-foreground shrink-0 transition-transform", expandedProjects.has(`${tier}-${idx}`) && "rotate-180")} />
                                 </CollapsibleTrigger>
@@ -178,22 +178,22 @@ export default function CompanyInnovx() {
                                   {/* Business Value */}
                                   <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                      <p className="text-xs font-semibold text-muted-foreground mb-1">Business Value</p>
+                                      <p className="text-sm font-semibold text-muted-foreground mb-1">Business Value</p>
                                       <p className="text-sm text-foreground">{project.business_value}</p>
                                     </div>
                                     <div>
-                                      <p className="text-xs font-semibold text-muted-foreground mb-1">Target Users</p>
+                                      <p className="text-sm font-semibold text-muted-foreground mb-1">Target Users</p>
                                       <p className="text-sm text-foreground">{project.target_users}</p>
                                     </div>
                                   </div>
 
                                   {/* Use Cases */}
                                   <div>
-                                    <p className="text-xs font-semibold text-muted-foreground mb-2">Use Cases</p>
+                                    <p className="text-sm font-semibold text-muted-foreground mb-2">Use Cases</p>
                                     <div className="flex flex-wrap gap-2">
-                                      <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">{project.primary_use_case}</span>
+                                      <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">{project.primary_use_case}</span>
                                       {project.secondary_use_cases && project.secondary_use_cases.map((useCase, j) => (
-                                        <span key={j} className="px-3 py-1 bg-muted rounded-full text-xs text-muted-foreground">{useCase}</span>
+                                        <span key={j} className="px-3 py-1 bg-muted rounded-full text-sm text-muted-foreground">{useCase}</span>
                                       ))}
                                     </div>
                                   </div>
@@ -202,10 +202,10 @@ export default function CompanyInnovx() {
                                   <div className="grid grid-cols-2 gap-4">
                                     {project.ai_ml_technologies && project.ai_ml_technologies.length > 0 && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">AI/ML Tech</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">AI/ML Tech</p>
                                         <div className="space-y-1">
                                           {project.ai_ml_technologies.map((tech, j) => (
-                                            <span key={j} className="text-xs text-foreground flex items-center gap-1">
+                                            <span key={j} className="text-sm text-foreground flex items-center gap-1">
                                               <span className="h-1.5 w-1.5 bg-primary rounded-full"></span>{tech}
                                             </span>
                                           ))}
@@ -215,10 +215,10 @@ export default function CompanyInnovx() {
                                     
                                     {project.backend_technologies && project.backend_technologies.length > 0 && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">Backend</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">Backend</p>
                                         <div className="space-y-1">
                                           {project.backend_technologies.map((tech, j) => (
-                                            <span key={j} className="text-xs text-foreground flex items-center gap-1">
+                                            <span key={j} className="text-sm text-foreground flex items-center gap-1">
                                               <span className="h-1.5 w-1.5 bg-primary rounded-full"></span>{tech}
                                             </span>
                                           ))}
@@ -231,10 +231,10 @@ export default function CompanyInnovx() {
                                   <div className="grid grid-cols-2 gap-4">
                                     {project.frontend_technologies && project.frontend_technologies.length > 0 && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">Frontend</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">Frontend</p>
                                         <div className="space-y-1">
                                           {project.frontend_technologies.map((tech, j) => (
-                                            <span key={j} className="text-xs text-foreground flex items-center gap-1">
+                                            <span key={j} className="text-sm text-foreground flex items-center gap-1">
                                               <span className="h-1.5 w-1.5 bg-primary rounded-full"></span>{tech}
                                             </span>
                                           ))}
@@ -244,8 +244,8 @@ export default function CompanyInnovx() {
                                     
                                     {project.infrastructure_cloud && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">Infrastructure</p>
-                                        <p className="text-xs text-foreground">{project.infrastructure_cloud}</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">Infrastructure</p>
+                                        <p className="text-sm text-foreground">{project.infrastructure_cloud}</p>
                                       </div>
                                     )}
                                   </div>
@@ -254,10 +254,10 @@ export default function CompanyInnovx() {
                                   <div className="grid grid-cols-2 gap-4">
                                     {project.success_metrics && project.success_metrics.length > 0 && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">Metrics</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">Metrics</p>
                                         <div className="space-y-1">
                                           {project.success_metrics.map((metric, j) => (
-                                            <span key={j} className="text-xs text-foreground flex items-center gap-1">
+                                            <span key={j} className="text-sm text-foreground flex items-center gap-1">
                                               <TrendingUp className="h-3 w-3 text-primary" />{metric}
                                             </span>
                                           ))}
@@ -267,8 +267,8 @@ export default function CompanyInnovx() {
                                     
                                     {project.security_compliance && (
                                       <div>
-                                        <p className="text-xs font-semibold text-muted-foreground mb-2">Compliance</p>
-                                        <p className="text-xs text-foreground">{project.security_compliance}</p>
+                                        <p className="text-sm font-semibold text-muted-foreground mb-2">Compliance</p>
+                                        <p className="text-sm text-foreground">{project.security_compliance}</p>
                                       </div>
                                     )}
                                   </div>
@@ -276,8 +276,8 @@ export default function CompanyInnovx() {
                                   {/* Scenario */}
                                   {project.scenario_description && (
                                     <div className="bg-muted/50 rounded p-3">
-                                      <p className="text-xs font-semibold text-muted-foreground mb-1">Scenario</p>
-                                      <p className="text-xs text-foreground italic">{project.scenario_description}</p>
+                                      <p className="text-sm font-semibold text-muted-foreground mb-1">Scenario</p>
+                                      <p className="text-sm text-foreground italic">{project.scenario_description}</p>
                                     </div>
                                   )}
                                 </CollapsibleContent>
@@ -313,17 +313,17 @@ export default function CompanyInnovx() {
 
                       {pillar.cto_vision_statement && (
                         <div className="bg-primary/5 border border-primary/20 rounded-lg p-3">
-                          <p className="text-xs font-semibold text-primary mb-1">Vision</p>
-                          <p className="text-xs text-foreground italic">{pillar.cto_vision_statement}</p>
+                          <p className="text-sm font-semibold text-primary mb-1">Vision</p>
+                          <p className="text-sm text-foreground italic">{pillar.cto_vision_statement}</p>
                         </div>
                       )}
 
                       {pillar.key_technologies && pillar.key_technologies.length > 0 && (
                         <div>
-                          <p className="text-xs font-semibold text-muted-foreground mb-2">Key Technologies</p>
+                          <p className="text-sm font-semibold text-muted-foreground mb-2">Key Technologies</p>
                           <div className="flex flex-wrap gap-2">
                             {pillar.key_technologies.map((tech, j) => (
-                              <span key={j} className="px-2 py-1 bg-muted rounded text-xs text-muted-foreground">{tech}</span>
+                              <span key={j} className="px-2 py-1 bg-muted rounded text-sm text-muted-foreground">{tech}</span>
                             ))}
                           </div>
                         </div>
@@ -331,8 +331,8 @@ export default function CompanyInnovx() {
 
                       {pillar.strategic_risks && (
                         <div className="border-t border-border pt-3">
-                          <p className="text-xs font-semibold text-destructive/70 mb-1">Strategic Risks</p>
-                          <p className="text-xs text-muted-foreground">{pillar.strategic_risks}</p>
+                          <p className="text-sm font-semibold text-destructive/70 mb-1">Strategic Risks</p>
+                          <p className="text-sm text-muted-foreground">{pillar.strategic_risks}</p>
                         </div>
                       )}
                     </div>
@@ -452,7 +452,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle: strin
   return (
     <section>
       <h2 className="text-2xl font-bold text-foreground">{title}</h2>
-      <p className="text-muted-foreground mt-1 mb-6">{subtitle}</p>
+      <p className="text-base text-muted-foreground mt-2 mb-6">{subtitle}</p>
       {children}
     </section>
   );
@@ -463,8 +463,8 @@ function InfoChip({ icon: Icon, label, value }: { icon: typeof Globe; label: str
     <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-lg border border-border/50">
       <Icon className="h-4 w-4 text-primary shrink-0" />
       <div>
-        <div className="text-xs text-muted-foreground">{label}</div>
-        <div className="text-sm font-medium text-foreground truncate">{value}</div>
+        <div className="text-sm text-muted-foreground">{label}</div>
+        <div className="text-base font-medium text-foreground truncate">{value}</div>
       </div>
     </div>
   );

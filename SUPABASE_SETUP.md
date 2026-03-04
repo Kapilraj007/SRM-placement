@@ -5,7 +5,7 @@ This application has been fully refactored to use **real-time Supabase JSON data
 ## Architecture Overview
 
 ### Data Model Contract
-The application uses a **JSON-first** data model with three primary tables:
+The application uses a **JSON-first** model for company profiles plus a normalized skill matrix for the global Hiring Skill Sets page.
 
 #### 1. **companies_json** Table
 - **Columns:**
@@ -39,7 +39,17 @@ The application uses a **JSON-first** data model with three primary tables:
   - `job_role_json` (JSONB) - Hiring rounds, skill sets, job roles
 
 - **Schema Authority:** `/schema/job_role_details_json.schema.json`
-- **Usage:** Displayed on hiring rounds & skill sets pages
+- **Usage:** Displayed on company hiring rounds and company skill-set pages
+
+#### 4. **Skill Matrix Tables** (`skill_set_master`, `proficiency_levels`, `company_skill_levels`)
+- **`skill_set_master`** stores canonical skill-set metadata
+- **`proficiency_levels`** stores proficiency / Bloom mappings
+- **`company_skill_levels`** stores per-company required skill level:
+  - `company_id` (Integer)
+  - `skill_set_id` (FK → `skill_set_master.skill_set_id`)
+  - `required_level` (Integer, typically 1-10)
+  - `required_proficiency_level_id` (FK → `proficiency_levels.proficiency_level_id`)
+- **Usage:** Displayed on the global `/hiring-skills` matrix with realtime updates
 
 ## Setup Instructions
 
@@ -83,15 +93,50 @@ CREATE TABLE job_role_details_json (
   updated_at TIMESTAMP DEFAULT now()
 );
 
+-- Create skill_set_master table
+CREATE TABLE skill_set_master (
+  skill_set_id SERIAL PRIMARY KEY,
+  skill_set_code VARCHAR(50),
+  skill_set_name VARCHAR(255)
+);
+
+-- Create proficiency_levels table
+CREATE TABLE proficiency_levels (
+  proficiency_level_id SERIAL PRIMARY KEY,
+  proficiency_level_code VARCHAR(50),
+  proficiency_level_name VARCHAR(255),
+  level INTEGER
+);
+
+-- Create company_skill_levels table
+CREATE TABLE company_skill_levels (
+  id SERIAL PRIMARY KEY,
+  company_id INTEGER NOT NULL,
+  skill_set_id INTEGER REFERENCES skill_set_master(skill_set_id),
+  required_level INTEGER,
+  required_proficiency_level_id INTEGER REFERENCES proficiency_levels(proficiency_level_id)
+);
+
 -- Enable RLS (Row Level Security) for public read access
 ALTER TABLE companies_json ENABLE ROW LEVEL SECURITY;
 ALTER TABLE innovx_json ENABLE ROW LEVEL SECURITY;
 ALTER TABLE job_role_details_json ENABLE ROW LEVEL SECURITY;
+ALTER TABLE skill_set_master ENABLE ROW LEVEL SECURITY;
+ALTER TABLE proficiency_levels ENABLE ROW LEVEL SECURITY;
+ALTER TABLE company_skill_levels ENABLE ROW LEVEL SECURITY;
 
 -- Create policies for public read access (no authentication required)
 CREATE POLICY "companies_json_read" ON companies_json FOR SELECT USING (true);
 CREATE POLICY "innovx_json_read" ON innovx_json FOR SELECT USING (true);
 CREATE POLICY "job_role_details_json_read" ON job_role_details_json FOR SELECT USING (true);
+CREATE POLICY "skill_set_master_read" ON skill_set_master FOR SELECT USING (true);
+CREATE POLICY "proficiency_levels_read" ON proficiency_levels FOR SELECT USING (true);
+CREATE POLICY "company_skill_levels_read" ON company_skill_levels FOR SELECT USING (true);
+
+-- Realtime publication (required for live updates in /hiring-skills)
+ALTER PUBLICATION supabase_realtime ADD TABLE skill_set_master;
+ALTER PUBLICATION supabase_realtime ADD TABLE proficiency_levels;
+ALTER PUBLICATION supabase_realtime ADD TABLE company_skill_levels;
 ```
 
 ### Step 3: Configure Environment Variables
@@ -141,6 +186,31 @@ VALUES (
 );
 ```
 
+#### For Hiring Skill Matrix:
+```sql
+-- 1) Seed skill master
+INSERT INTO skill_set_master (skill_set_id, skill_set_code, skill_set_name)
+VALUES
+  (1, 'COD', 'Coding'),
+  (2, 'DSA', 'Data Structures & Algorithms');
+
+-- 2) Seed proficiency levels
+INSERT INTO proficiency_levels (proficiency_level_id, proficiency_level_code, proficiency_level_name, level)
+VALUES
+  (1, 'CO', 'Comprehension', 2),
+  (2, 'AP', 'Application', 4),
+  (3, 'AN', 'Analysis', 6),
+  (4, 'EV', 'Evaluation', 8),
+  (5, 'CR', 'Creation', 10);
+
+-- 3) Map company to skill requirements
+INSERT INTO company_skill_levels (company_id, skill_set_id, required_level, required_proficiency_level_id)
+VALUES
+  (1, 1, 8, 4),
+  (1, 2, 9, 5),
+  (2, 1, 10, 5);
+```
+
 ### Step 5: Run the Application
 
 ```bash
@@ -167,7 +237,7 @@ All rendered fields must:
 
 ## Data Service Layer
 
-The application exposes data through four main service modules:
+The application exposes data through five main service modules:
 
 ### companiesService.ts
 ```typescript
@@ -188,6 +258,12 @@ fetchHiringRolesByCompanyId(companyId)  // Get hiring data for one company
 fetchAllHiringRoles()                   // Get hiring data for all companies
 ```
 
+### companySkillLevelsService.ts
+```typescript
+fetchCompanySkillMatrix()                    // Get company-skill matrix for /hiring-skills
+subscribeToCompanySkillLevelChanges(handler) // Live updates from Postgres changes
+```
+
 ## React Query Hooks
 
 Custom hooks for data fetching with caching and error handling:
@@ -206,7 +282,8 @@ If your Supabase tables are empty:
 - Dashboard will show "0" companies in all categories
 - Companies page will display "No companies found"
 - Company detail pages will show "Company not found"
-- INNOVX, Hiring Rounds, and Skill Sets pages will show "No data available"
+- INNOVX and Hiring Rounds pages will show "No data available"
+- Global Hiring Skill Sets page will show companies with empty skill cells
 
 **This is the correct behavior** - the UI renders empty states rather than using fallback data.
 
